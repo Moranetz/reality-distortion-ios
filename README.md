@@ -1,8 +1,15 @@
 # Reality Distortion · iOS
 
-> A behavioral-science training game. Eight named NPCs resist your frame. You compose a six-fragment response that targets each NPC's weakness using six named persuasion techniques. The scoring engine rewards stacking techniques the NPC can't deflect.
+> A persuasion-training game. Eight named NPCs resist your frame. You compose a six-fragment response targeting each NPC's documented weakness using six named persuasion mechanisms (Reframe · Scarcity · Binary · Inevitability · Logic · Synergy). The scoring engine rewards stacking the technique the NPC can't deflect.
 
-**Status:** iOS 16.0+ · SwiftUI · sim-validated · App Store submission pending Marion's ASC click.
+**Status:** iOS 16.0+ · SwiftUI · sim-validated · App Store submission in flight.
+
+<p align="center">
+  <img src="fastlane/screenshots/en-US/1-intro.png" width="22%" alt="Intro screen">
+  <img src="fastlane/screenshots/en-US/2-game.png" width="22%" alt="Game screen with NPC + six fragment slots">
+  <img src="fastlane/screenshots/en-US/3-editor.png" width="22%" alt="Per-slot option picker">
+  <img src="fastlane/screenshots/en-US/4-dominated.png" width="22%" alt="Post-deploy reaction + analysis">
+</p>
 
 ---
 

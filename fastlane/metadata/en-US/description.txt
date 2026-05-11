@@ -1,0 +1,20 @@
+Reality Distortion is a deliberate-practice game for the underlying mechanics of persuasion.
+
+The persuasion-and-influence literature documents six well-studied mechanisms that shift how people interpret the same set of facts: Reframe (Kahneman), Scarcity / loss aversion (Cialdini), Binary / middle-ground elimination (choice architecture), Inevitability / bandwagon (conformity), Logic / "because"-anchoring (Langer 1978), and Synergy (LOGIC + REFRAME composition). Most persuasion training memorizes lines and pattern-matches outcomes. The mechanism is the durable skill.
+
+Eight scenarios. Each scenario is a named NPC with a documented weakness — the skeptical investor, the corporate gatekeeper, the exhausted partner, the expert critic, the risk-averse client, the territorial manager, the visionary CEO, the burned founder. Each NPC opens with their challenge. You compose a six-fragment response (OPENER, CONNECTOR, REFRAME, BRIDGE, ESCALATION, CLOSE) from five tagged option choices per slot — 240 written choices in total.
+
+The scoring engine rewards stacking techniques the NPC can't deflect. Single targeted technique: +2. Multi-stack of a weakness: +3 per stack. LOGIC + REFRAME synergy: +4. Three or more unique tactics: +3. Three outcome tiers — DOMINATED, PARTIAL INFLUENCE, RESISTED — each with the NPC's calibrated reaction line and a full post-deploy analysis showing which mechanisms your response actually deployed.
+
+The instrument:
+• 8 archetype NPCs with weakness profiles
+• 240 mechanism-tagged options
+• Six-fragment response composition with combo bonuses
+• Post-deploy analysis citing each technique's source mechanism (Kahneman, Cialdini, Langer)
+• Final-results verdict tiers (Reality Distorted at 8/8, Dominant at 5+, Calibrated at 3+, Apprentice at 1+, Resisted at 0)
+
+Privacy: no analytics, no advertising, no third-party SDKs. The app runs entirely on your device. No account, no cloud sync, no data leaves the phone.
+
+This is not a content-marketing app. It is not a chatbot. It is not a meditation app. It is a deliberately-spaced practice instrument for the mechanism literacy that lets you compose new persuasive frames on the fly, not just recite memorized ones.
+
+If you've read Cialdini's Influence, Voss's Never Split the Difference, Kahneman's Thinking Fast and Slow, or Heath's Made to Stick — and you want a structural place to practice the moves those books describe — that is what Reality Distortion is for.

@@ -1,0 +1,351 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0506DBA9A5E632386887C712 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B003E347050602EF6ACE8A /* Theme.swift */; };
+		19F332B7764BF752569F7DD0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5575A233463561DAC00A9E5C /* Assets.xcassets */; };
+		1F1136C0DD6F020BACF292BF /* ReactionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3DFEC209734D44E58CBA942 /* ReactionView.swift */; };
+		3138621D43A59D6FFE809365 /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC936713A9A6AF6747D8023 /* IntroView.swift */; };
+		5126D9E1A42E0E831D020435 /* RealityDistortionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB393F55F7F6A8A5ABB28BE2 /* RealityDistortionApp.swift */; };
+		58D7174A978589183AE166C1 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5120EC69FF67DE0FE3B4C5A4 /* GameView.swift */; };
+		6A589950322E9E3423585705 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1149356F68BE167B06C66C /* Models.swift */; };
+		911C8F503362D74A9CF5B85F /* ScenariosData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A54DE7999AE462DFCA54622 /* ScenariosData.swift */; };
+		C9710DB64DD97CA3D4B87CC5 /* FinalResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3412D9734109CA253DBD77 /* FinalResultsView.swift */; };
+		F927FD0C59631AAA49188377 /* EditorSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B89C3A7696B27E209A4DAE9 /* EditorSheetView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0223CD7C80F681420CD28FB9 /* RealityDistortion.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RealityDistortion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B1149356F68BE167B06C66C /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		4B89C3A7696B27E209A4DAE9 /* EditorSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSheetView.swift; sourceTree = "<group>"; };
+		4C3412D9734109CA253DBD77 /* FinalResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalResultsView.swift; sourceTree = "<group>"; };
+		5120EC69FF67DE0FE3B4C5A4 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		5575A233463561DAC00A9E5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		60B003E347050602EF6ACE8A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6A54DE7999AE462DFCA54622 /* ScenariosData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenariosData.swift; sourceTree = "<group>"; };
+		BCC936713A9A6AF6747D8023 /* IntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
+		C3DFEC209734D44E58CBA942 /* ReactionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReactionView.swift; sourceTree = "<group>"; };
+		CB393F55F7F6A8A5ABB28BE2 /* RealityDistortionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealityDistortionApp.swift; sourceTree = "<group>"; };
+		D7D2C75CE1FAF8359EA0C5B9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		10EE156859AE6BB542E5DD65 /* RealityDistortion */ = {
+			isa = PBXGroup;
+			children = (
+				5575A233463561DAC00A9E5C /* Assets.xcassets */,
+				4B89C3A7696B27E209A4DAE9 /* EditorSheetView.swift */,
+				4C3412D9734109CA253DBD77 /* FinalResultsView.swift */,
+				5120EC69FF67DE0FE3B4C5A4 /* GameView.swift */,
+				D7D2C75CE1FAF8359EA0C5B9 /* Info.plist */,
+				BCC936713A9A6AF6747D8023 /* IntroView.swift */,
+				4B1149356F68BE167B06C66C /* Models.swift */,
+				C3DFEC209734D44E58CBA942 /* ReactionView.swift */,
+				CB393F55F7F6A8A5ABB28BE2 /* RealityDistortionApp.swift */,
+				6A54DE7999AE462DFCA54622 /* ScenariosData.swift */,
+				60B003E347050602EF6ACE8A /* Theme.swift */,
+			);
+			path = RealityDistortion;
+			sourceTree = "<group>";
+		};
+		3BC7FF6EB69505AB6A61CFE1 = {
+			isa = PBXGroup;
+			children = (
+				10EE156859AE6BB542E5DD65 /* RealityDistortion */,
+				D61F925C9D5BDC074CA438D3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D61F925C9D5BDC074CA438D3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0223CD7C80F681420CD28FB9 /* RealityDistortion.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AEE583D575293378EEC8F608 /* RealityDistortion */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 508027B9174A288922CEF353 /* Build configuration list for PBXNativeTarget "RealityDistortion" */;
+			buildPhases = (
+				BA765060DDA3E4B430D530F7 /* Sources */,
+				BFE847290603AB52F41B0267 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RealityDistortion;
+			packageProductDependencies = (
+			);
+			productName = RealityDistortion;
+			productReference = 0223CD7C80F681420CD28FB9 /* RealityDistortion.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3F59267CA7A71B98A4AA403B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					AEE583D575293378EEC8F608 = {
+						DevelopmentTeam = Q242KWQD56;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8B474E806D648EA32BB8572C /* Build configuration list for PBXProject "RealityDistortion" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3BC7FF6EB69505AB6A61CFE1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D61F925C9D5BDC074CA438D3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AEE583D575293378EEC8F608 /* RealityDistortion */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BFE847290603AB52F41B0267 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19F332B7764BF752569F7DD0 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BA765060DDA3E4B430D530F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F927FD0C59631AAA49188377 /* EditorSheetView.swift in Sources */,
+				C9710DB64DD97CA3D4B87CC5 /* FinalResultsView.swift in Sources */,
+				58D7174A978589183AE166C1 /* GameView.swift in Sources */,
+				3138621D43A59D6FFE809365 /* IntroView.swift in Sources */,
+				6A589950322E9E3423585705 /* Models.swift in Sources */,
+				1F1136C0DD6F020BACF292BF /* ReactionView.swift in Sources */,
+				5126D9E1A42E0E831D020435 /* RealityDistortionApp.swift in Sources */,
+				911C8F503362D74A9CF5B85F /* ScenariosData.swift in Sources */,
+				0506DBA9A5E632386887C712 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3446136AF9B6BB7C96EA1BE1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Q242KWQD56;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		37A030B4E84D288883A209E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Q242KWQD56;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		6B43FDD62A4D722602419FA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RealityDistortion/Info.plist;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.realitydistortion;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F65599959D89DB430C61FEE3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RealityDistortion/Info.plist;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.realitydistortion;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		508027B9174A288922CEF353 /* Build configuration list for PBXNativeTarget "RealityDistortion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F65599959D89DB430C61FEE3 /* Debug */,
+				6B43FDD62A4D722602419FA9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8B474E806D648EA32BB8572C /* Build configuration list for PBXProject "RealityDistortion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3446136AF9B6BB7C96EA1BE1 /* Debug */,
+				37A030B4E84D288883A209E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3F59267CA7A71B98A4AA403B /* Project object */;
+}

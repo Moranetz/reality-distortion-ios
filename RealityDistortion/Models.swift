@@ -50,10 +50,10 @@ struct TechniqueInfo {
 enum TechniqueLibrary {
     static let entries: [(name: String, principle: String)] = [
         ("Reframe", "Shift the evaluative frame so the same facts lead to a different conclusion. (Kahneman)"),
-        ("Scarcity", "Loss aversion makes potential losses feel 2× stronger than equivalent gains. (Cialdini #6)"),
+        ("Scarcity", "People often react more strongly to losing something than to gaining it. How much varies by study. (Cialdini, Kahneman)"),
         ("Binary", "Eliminate middle ground. Channels the decision toward the preferred option. (Choice architecture)"),
         ("Inevitability", "Frame outcomes as predetermined. Makes resistance feel futile. (Bandwagon + conformity)"),
-        ("Logic", "\"Because\" increases compliance 34% even with meaningless reasons. (Langer 1978)"),
+        ("Logic", "Give a reason. In one study even an empty reason worked for a small favor, but not for a bigger one. (Langer 1978)"),
         ("Synergy", "LOGIC + REFRAME in one response: reframe shifts perception, logic makes it feel inevitable."),
     ]
 

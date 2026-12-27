@@ -58,7 +58,7 @@ struct ReactionView: View {
                                 if row.count > 1 {
                                     Text("× \(row.count)")
                                         .font(.system(size: 12, weight: .heavy))
-                                        .foregroundStyle(RDTheme.accent)
+                                        .foregroundStyle(RDTheme.accentText)
                                 }
                                 if row.targetsWeakness {
                                     Text("· TARGETS WEAKNESS")

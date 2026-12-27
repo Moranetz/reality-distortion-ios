@@ -72,7 +72,7 @@ struct NPCSection: View {
                 Spacer()
                 RDChip(text: "Weakness · \(s.weakness)",
                        fillColor: RDTheme.accentDim,
-                       textColor: RDTheme.accent)
+                       textColor: RDTheme.accentText)
             }
             Text("\u{201C}\(s.dialogue)\u{201D}")
                 .font(.system(size: 15))

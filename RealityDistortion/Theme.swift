@@ -4,10 +4,12 @@ enum RDTheme {
     static let bg = Color(red: 0x0a/255.0, green: 0x0a/255.0, blue: 0x0f/255.0)
     static let surface = Color(red: 0x14/255.0, green: 0x14/255.0, blue: 0x19/255.0)
     static let border = Color(red: 0x27/255.0, green: 0x27/255.0, blue: 0x2a/255.0)
-    static let muted = Color(red: 0x52/255.0, green: 0x52/255.0, blue: 0x5b/255.0)
+    static let muted = Color(red: 0x8b/255.0, green: 0x8b/255.0, blue: 0x95/255.0)
     static let text = Color(red: 0xd4/255.0, green: 0xd4/255.0, blue: 0xd8/255.0)
     static let bright = Color(red: 0xf4/255.0, green: 0xf4/255.0, blue: 0xf5/255.0)
     static let accent = Color(red: 0x8b/255.0, green: 0x5c/255.0, blue: 0xf6/255.0)
+    /// The accent, light enough to read as small text.
+    static let accentText = Color(red: 0xa7/255.0, green: 0x8b/255.0, blue: 0xfa/255.0)
     static let accentDim = Color(red: 0x8b/255.0, green: 0x5c/255.0, blue: 0xf6/255.0, opacity: 0.12)
     static let pink = Color(red: 0xec/255.0, green: 0x48/255.0, blue: 0x99/255.0)
     static let green = Color(red: 0x22/255.0, green: 0xc5/255.0, blue: 0x5e/255.0)
@@ -135,7 +137,7 @@ struct RDSecondaryButtonStyle: ButtonStyle {
 struct RDChip: View {
     let text: String
     var fillColor: Color = RDTheme.accentDim
-    var textColor: Color = RDTheme.accent
+    var textColor: Color = RDTheme.accentText
     var body: some View {
         Text(text)
             .font(RDTheme.tCaption())

@@ -77,6 +77,8 @@ struct ContentView: View {
                 .frame(maxWidth: 720)
                 .frame(maxWidth: .infinity)
             }
+            // Keeps scrolled text from sliding under the clock.
+            .padding(.top, 1)
         }
     }
 }

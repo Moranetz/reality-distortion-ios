@@ -14,7 +14,7 @@ struct EditorSheetView: View {
                     Text(fragment.label.uppercased())
                         .font(RDTheme.tLabel())
                         .kerning(RDTheme.labelKerning())
-                        .foregroundStyle(RDTheme.accent)
+                        .foregroundStyle(RDTheme.accentText)
                     Spacer()
                     Button {
                         dismiss()
@@ -84,7 +84,7 @@ struct OptionRow: View {
                 ForEach(option.tags, id: \.self) { tag in
                     RDChip(text: tag.displayName,
                            fillColor: RDTheme.accentDim,
-                           textColor: RDTheme.accent)
+                           textColor: RDTheme.accentText)
                 }
             }
         }

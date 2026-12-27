@@ -32,13 +32,18 @@ struct EditorSheetView: View {
                 ScrollView {
                     VStack(spacing: 10) {
                         ForEach(game.optionOrder[fragmentIndex], id: \.self) { idx in
-                            OptionRow(
-                                option: fragment.options[idx],
-                                isSelected: game.selections[fragmentIndex] == idx
-                            )
-                            .onTapGesture {
+                            // A Button, so VoiceOver and Switch Control can choose a line.
+                            Button {
                                 game.selectOption(fragmentIndex: fragmentIndex, optionIndex: idx)
+                            } label: {
+                                OptionRow(
+                                    option: fragment.options[idx],
+                                    isSelected: game.selections[fragmentIndex] == idx
+                                )
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(fragment.options[idx].spokenLabel)
+                            .accessibilityAddTraits(game.selections[fragmentIndex] == idx ? .isSelected : [])
                         }
                     }
                     .padding(.horizontal, 16)
@@ -47,6 +52,14 @@ struct EditorSheetView: View {
             }
         }
         .preferredColorScheme(.dark)
+    }
+}
+
+private extension FragmentOption {
+    /// The badges say C, A and F; out loud they need their names.
+    var spokenLabel: String {
+        ([text, "certainty \(certainty)", "aggression \(aggression)", "framing \(framing)"] + tags.map(\.displayName))
+            .joined(separator: ", ")
     }
 }
 

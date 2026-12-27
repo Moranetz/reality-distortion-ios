@@ -1,5 +1,4 @@
-// Auto-generated from Reality-Distortion/index.html scenarios array.
-// Do not edit by hand; regenerate via scripts/extract_scenarios.py.
+// The eight conversations. `weakness` is the hint on screen, so it has to name a tag the player can pick.
 
 import Foundation
 
@@ -75,7 +74,7 @@ enum ScenariosData {
         ),
         Scenario(
             npc: "The Corporate Gatekeeper",
-            weakness: "BINARY CHOICES",
+            weakness: "BINARY",
             dialogue: "We have established procedures here. Your 'revolutionary' idea disrupts everything we've built. Why should we risk stability for uncertainty?",
             resistanceWeakness: [Tag(raw: "BINARY"), Tag(raw: "INEVITABILITY")],
             fragments: [
@@ -143,7 +142,7 @@ enum ScenariosData {
         ),
         Scenario(
             npc: "The Exhausted Partner",
-            weakness: "EMOTIONAL ANCHORING",
+            weakness: "INEVITABILITY",
             dialogue: "I'm burned out. I can't keep pushing like this. Maybe we should scale back our ambitions and aim for something more realistic.",
             resistanceWeakness: [Tag(raw: "INEVITABILITY"), Tag(raw: "REFRAME")],
             fragments: [
@@ -211,7 +210,7 @@ enum ScenariosData {
         ),
         Scenario(
             npc: "The Expert Critic",
-            weakness: "EXPERT DISMISSAL",
+            weakness: "REFRAME",
             dialogue: "I've spent 20 years in this field. What you're proposing violates fundamental principles. Have you even studied the literature?",
             resistanceWeakness: [Tag(raw: "REFRAME"), Tag(raw: "INEVITABILITY")],
             fragments: [

@@ -103,6 +103,9 @@ final class GameState: ObservableObject {
     @Published var dominanceScore: Int = 0
     @Published var victories: Int = 0
     @Published var selections: [Int] = []
+    /// The order each part's lines are listed in. The second line used to win every conversation,
+    /// so the lists are shuffled whenever a conversation starts.
+    @Published var optionOrder: [[Int]] = []
     @Published var editorOpenFragmentIndex: Int? = nil
     @Published var deployed: DeployResult? = nil
     @Published var libraryExpanded: Bool = false
@@ -128,6 +131,7 @@ final class GameState: ObservableObject {
         currentScenarioIndex = index
         let s = ScenariosData.all[index]
         selections = Array(repeating: 0, count: s.fragments.count)
+        optionOrder = s.fragments.map { Array($0.options.indices).shuffled() }
         editorOpenFragmentIndex = nil
         deployed = nil
     }

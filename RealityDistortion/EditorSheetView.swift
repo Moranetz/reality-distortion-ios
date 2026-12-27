@@ -31,9 +31,9 @@ struct EditorSheetView: View {
 
                 ScrollView {
                     VStack(spacing: 10) {
-                        ForEach(Array(fragment.options.enumerated()), id: \.offset) { idx, opt in
+                        ForEach(game.optionOrder[fragmentIndex], id: \.self) { idx in
                             OptionRow(
-                                option: opt,
+                                option: fragment.options[idx],
                                 isSelected: game.selections[fragmentIndex] == idx
                             )
                             .onTapGesture {

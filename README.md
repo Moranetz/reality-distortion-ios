@@ -1,6 +1,12 @@
 # Reality Distortion for iPhone
 
-A game about framing. Eight made-up characters push back on you, and you build a six-part reply aimed at what each one gives way to.
+Any game that scores persuasion has to decide what losing politely is worth.
+
+Eight invented characters push back on you, from a skeptical investor to a founder who lost everything. You build a reply from six parts, and the game adds points for certainty, framing and aggression. Hit the character's weak spot and you get more. Reach 70% and the screen says DOMINATED.
+
+There are 15,625 possible replies to each one. The gentlest top out at 24 points, and a win takes 52. One of the characters is a partner who tells you, "I'm burned out. I can't keep pushing like this." The way to win is to push.
+
+I set those points, so the game shows what I was counting when I made it. It's a fair practice room for noticing how a confident sentence is put together. It has no way to show you the partner a week later. Nobody has tested whether playing makes you more persuasive.
 
 <p align="center">
   <img src="fastlane/screenshots/en-US/1-intro.png" width="22%" alt="Intro screen">
@@ -15,7 +21,7 @@ The first one is a skeptical investor: "I've seen a thousand pitches like this. 
 
 Every choice has points for certainty, aggression and framing. You get extra for using what the character is weak to, for combining logic with a reframe, and for using three or more techniques. At 70% of the maximum you win the character over.
 
-I wrote the characters and the scores. They're my judgment, and nobody has tested whether playing makes you more persuasive. The game rewards pressure, which can cost you trust with a real person.
+The game rewards pressure, which can cost you trust with a real person.
 
 In December 2026 I corrected two of the notes inside the game. One said giving any reason makes people 34% more likely to agree. In that 1978 study it only worked with an empty reason when the favor was small.
 

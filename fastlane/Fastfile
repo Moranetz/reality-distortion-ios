@@ -2,11 +2,9 @@ default_platform(:ios)
 
 # Reality Distortion — fastlane configuration.
 #
-# Authentication uses the App Store Connect API key (.p8) per Marion's
-# asc_api_key memory. Never default to interactive 2FA.
+# Authentication uses the App Store Connect API key (.p8). Never default to interactive 2FA.
 #
-# Build path: automatic Xcode signing (the app has no special entitlements,
-# but using automatic signing is consistent with Marion's other repos).
+# Build path: automatic Xcode signing. The app has no special entitlements.
 
 API_KEY_PATH = ENV["ASC_API_KEY_PATH"] || File.expand_path("~/.appstoreconnect/private_keys/AuthKey_RQ97N8T3M4.p8")
 API_KEY_ID   = ENV["ASC_API_KEY_ID"]   || "RQ97N8T3M4"

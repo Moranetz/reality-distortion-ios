@@ -249,7 +249,7 @@ struct FlowLayout: Layout {
             }
             x += size.width + spacing
             maxRowHeight = max(maxRowHeight, size.height)
-            maxWidth = max(maxWidth, x)
+            maxWidth = max(maxWidth, x - spacing)
         }
         return CGSize(width: maxWidth, height: y + maxRowHeight)
     }

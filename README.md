@@ -1,7 +1,5 @@
 # Reality Distortion for iPhone
 
-Any game that scores persuasion has to decide what losing politely is worth.
-
 Eight invented characters push back on you, from a skeptical investor to a founder who lost everything. You build a reply from six parts, and the game adds points for certainty, framing and aggression. Hit the character's weak spot and you get more. Reach 70% and the screen says DOMINATED.
 
 There are 15,625 possible replies to each one. The gentlest top out at 24 points, and a win takes 52. One of the characters is a partner who tells you, "I'm burned out. I can't keep pushing like this." The way to win is to push.

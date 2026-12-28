@@ -51,11 +51,11 @@ struct FinalResultsView: View {
         case let n where Double(n) / Double(total) >= 0.625:
             return "You shaped most of the room. The few resisters you'll meet again; their objections will sharpen, not hold."
         case let n where Double(n) / Double(total) >= 0.375:
-            return "Mixed control. You moved decisions you weren't expected to move, and lost a few you should have won. Re-read the weakness column on the ones you lost."
+            return "Mixed control. You moved decisions you weren't expected to move, and lost a few you should have won. Replay and match your lines to the weakness shown beside each name."
         case 1...:
-            return "Partial penetration. Most NPCs held their frame. The technique combos that worked are visible in your won scenarios — study them."
+            return "Partial penetration. Most NPCs held their frame. Watch which bonuses light up under Power as you choose."
         default:
-            return "Resisted across the board. The frame you brought did not match what each NPC was defending. Try again with the technique library open."
+            return "Resisted across the board. The frame you brought did not match what each NPC was defending. Open the technique library before you start again."
         }
     }
 

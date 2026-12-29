@@ -1,5 +1,7 @@
 # Reality Distortion for iPhone
 
+<img src="docs/winner.jpg" width="440" alt="A red doghouse with a sign over the door that says WINNER. Two feet in socks stick out of it.">
+
 Eight invented characters push back on you, from a skeptical investor to a founder who lost everything. You build a reply from six parts, and the game adds points for certainty, framing and aggression. Hit the character's weak spot and you get more. Reach 70% and the screen says DOMINATED.
 
 There are 15,625 possible replies to each one. The gentlest top out at 24 points, and a win takes 52. One of the characters is a partner who tells you, "I'm burned out. I can't keep pushing like this." The way to win is to push.

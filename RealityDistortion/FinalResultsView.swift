@@ -4,69 +4,66 @@ struct FinalResultsView: View {
     @EnvironmentObject var game: GameState
 
     var body: some View {
-        RDCard {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(titleText.uppercased())
-                        .font(.system(size: 28, weight: .black))
-                        .kerning(3.0)
-                        .foregroundStyle(titleColor)
-                    Text(verdictText)
-                        .font(.system(size: 14))
-                        .foregroundStyle(RDTheme.text)
-                        .fixedSize(horizontal: false, vertical: true)
+        ScrollView {
+            VStack(spacing: 16) {
+                Text(title)
+                    .font(Yard.title(38))
+                    .accessibilityAddTraits(.isHeader)
+                Text("\(game.dominanceScore) points").font(Yard.words(18, .bold))
+
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 12) {
+                    ForEach(Array(ScenariosData.all.enumerated()), id: \.offset) { i, s in
+                        let outcome = i < game.results.count ? game.results[i] : .defeat
+                        let dog = Dog.of(s.npc)
+                        VStack(spacing: 4) {
+                            DogView(dog: dog, mood: outcome == .victory ? .won : outcome == .partial ? .thinking : .refused)
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(dog.field))
+                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            Text(outcome == .victory ? "Gave in" : outcome == .partial ? "Half" : "No")
+                                .font(Yard.words(15, .bold))
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(s.npc): \(outcome == .victory ? "gave in" : outcome == .partial ? "half convinced" : "said no")")
+                    }
                 }
 
-                HStack(spacing: 12) {
-                    RDStatPill(label: "Total Score", value: "\(game.dominanceScore)")
-                    RDStatPill(label: "Victories", value: "\(game.victories) / \(game.totalScenarios)")
-                }
-
-                Button(action: {
-                    game.reset()
-                }) {
-                    Text("Replay")
-                }
-                .buttonStyle(RDPrimaryButtonStyle())
+                Card { Text(verdict).font(Yard.words(18)) }
             }
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.white)
+            .padding(16)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Yard.roof.ignoresSafeArea())
+        .safeAreaInset(edge: .bottom) {
+            Button("Play again") { game.reset() }
+                .buttonStyle(YardButtonStyle())
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+                .background(Yard.roof)
         }
     }
 
-    private var titleText: String {
-        let v = game.victories
-        let total = game.totalScenarios
-        if v == total { return "Reality Distorted" }
-        if Double(v) / Double(total) >= 0.625 { return "Dominant" }
-        if Double(v) / Double(total) >= 0.375 { return "Calibrated" }
-        if v >= 1 { return "Apprentice" }
-        return "Resisted"
-    }
-
-    private var verdictText: String {
-        let v = game.victories
-        let total = game.totalScenarios
-        switch v {
-        case total:
-            return "Every frame held. Every NPC accepted your reality. You did not just persuade — you replaced the conversation's premise."
-        case let n where Double(n) / Double(total) >= 0.625:
-            return "You shaped most of the room. The few resisters you'll meet again; their objections will sharpen, not hold."
-        case let n where Double(n) / Double(total) >= 0.375:
-            return "Mixed control. You moved decisions you weren't expected to move, and lost a few you should have won. Replay and match your lines to the weakness shown beside each name."
-        case 1...:
-            return "Partial penetration. Most NPCs held their frame. Watch which bonuses light up under Power as you choose."
-        default:
-            return "Resisted across the board. The frame you brought did not match what each NPC was defending. Open the technique library before you start again."
+    private var title: String {
+        switch game.victories {
+        case game.totalScenarios: "All eight gave in"
+        case 0: "Nobody gave in"
+        default: "\(game.victories) of \(game.totalScenarios) gave in"
         }
     }
 
-    private var titleColor: Color {
-        let frac = Double(game.victories) / Double(game.totalScenarios)
-        switch frac {
-        case 0.999...: return RDTheme.green
-        case 0.625...: return RDTheme.accent
-        case 0.375...: return RDTheme.amber
-        case 0.001...: return RDTheme.pink
-        default: return RDTheme.red
+    private var verdict: String {
+        let partner = ScenariosData.all.firstIndex { $0.npc == "The Exhausted Partner" }
+        if let partner, partner < game.results.count, game.results[partner] == .victory {
+            return "One of them told you they were burned out, and you won that one too."
+        }
+        switch game.victories {
+        case 5...: return "You let the tired one be. It cost you the full set."
+        case 1...: return "The ones who held out had a weak spot too. It's written under their name."
+        default: return "Gentle replies can't win this game. Each dog's weak spot is written under its name."
         }
     }
 }

@@ -2,47 +2,79 @@ import SwiftUI
 
 struct GameView: View {
     @EnvironmentObject var game: GameState
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    private var mood: DogView.Mood {
+        switch game.deployed?.outcome {
+        case .victory: .won
+        case .partial: .thinking
+        case .defeat: .refused
+        case nil: .wary
+        }
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            // Progress + stats
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 12) {
-                    Text("Scenario \(game.currentScenarioIndex + 1) / \(game.totalScenarios)")
-                        .font(RDTheme.tLabel())
-                        .kerning(RDTheme.labelKerning())
-                        .textCase(.uppercase)
-                        .foregroundStyle(RDTheme.muted)
-                    Spacer()
-                }
-                RDProgressBar(fraction: Double(game.currentScenarioIndex) / Double(game.totalScenarios))
+        let s = game.currentScenario, dog = Dog.of(s.npc), scores = game.computeScores()
+        // The partner is the one you have to live with.
+        let doghouse = game.deployed?.outcome == .victory && s.npc == "The Exhausted Partner"
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(spacing: 14) {
+                    HStack {
+                        Text("\(game.currentScenarioIndex + 1) of \(game.totalScenarios)")
+                        Spacer()
+                        Text("\(game.victories) won")
+                    }
+                    .font(Yard.words(16, .bold))
 
-                HStack(spacing: 8) {
-                    RDStatPill(label: "Score", value: "\(game.dominanceScore)")
-                    RDStatPill(label: "Victories", value: "\(game.victories)")
-                    RDStatPill(label: "Scenario", value: "\(game.currentScenarioIndex + 1)")
-                }
-            }
+                    VStack(spacing: 0) {
+                        Text(s.npc).font(Yard.title(28)).multilineTextAlignment(.center)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Weak spot: \(s.weakness.lowercased())").font(Yard.words(16))
+                        DogView(dog: dog, mood: mood, push: min(1, Double(scores.total) / Double(scores.max) / 0.7))
+                            .frame(height: 180)
+                            .padding(.top, dog.ears == .up || dog.ears == .puff ? 12 : -4)
+                            .padding(.bottom, 4)
+                            .animation(still ? nil : .spring(response: 0.45, dampingFraction: 0.55), value: scores.total)
+                            .animation(still ? nil : .spring(response: 0.45, dampingFraction: 0.55), value: mood)
+                        Bubble(text: game.deployed?.reaction ?? s.dialogue)
+                    }
 
-            // Game card
-            RDCard {
-                VStack(alignment: .leading, spacing: 20) {
-                    NPCSection()
-                    if game.deployed == nil {
-                        FragmentSlotsView()
-                        PowerMeterView()
-                        Button(action: {
-                            game.deploy()
-                        }) {
-                            Text("Deploy Response")
-                        }
-                        .buttonStyle(RDPrimaryButtonStyle())
-                    } else if let result = game.deployed {
-                        ReactionView(result: result)
+                    if let result = game.deployed {
+                        ReactionView(result: result, doghouse: doghouse)
+                    } else {
+                        ReplyCard(scores: scores)
                     }
                 }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 16)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+                .id("top")
             }
+            .onChange(of: game.deployed == nil) { _ in scroll.scrollTo("top", anchor: .top) }
+            .onChange(of: game.currentScenarioIndex) { _ in scroll.scrollTo("top", anchor: .top) }
         }
+        .foregroundStyle(Yard.ink)
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 10) {
+                if game.deployed == nil { PushBar(total: scores.total, max: scores.max) }
+                Button(game.deployed == nil ? "Say it" : game.currentScenarioIndex + 1 < game.totalScenarios ? "Next dog" : "See how you did") {
+                    if game.deployed == nil {
+                        game.deploy()
+                        UINotificationFeedbackGenerator().notificationOccurred(game.deployed?.outcome == .defeat ? .error : .success)
+                    } else { game.nextScenario() }
+                }
+                .buttonStyle(YardButtonStyle())
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+            .background(dog.field)
+        }
+        .background(dog.field.ignoresSafeArea())
         .sheet(item: Binding(
             get: { game.editorOpenFragmentIndex.map { EditorIdx(index: $0) } },
             set: { _ in game.closeEditor() }
@@ -59,223 +91,33 @@ private struct EditorIdx: Identifiable {
     var id: Int { index }
 }
 
-struct NPCSection: View {
+/// Your reply as one sentence. Every part of it can be swapped.
+struct ReplyCard: View {
     @EnvironmentObject var game: GameState
+    let scores: (certainty: Int, aggression: Int, framing: Int, bonus: Int, total: Int, max: Int, allTags: [Tag])
 
     var body: some View {
-        let s = game.currentScenario
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Text(s.npc)
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(RDTheme.bright)
-                Spacer()
-                RDChip(text: "Weakness · \(s.weakness)",
-                       fillColor: RDTheme.accentDim,
-                       textColor: RDTheme.accentText)
-            }
-            Text("\u{201C}\(s.dialogue)\u{201D}")
-                .font(.system(size: 15))
-                .italic()
-                .foregroundStyle(RDTheme.text)
-                .fixedSize(horizontal: false, vertical: true)
-                .lineSpacing(3)
-                .padding(.vertical, 8)
-                .padding(.horizontal, 14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(RDTheme.bg)
-                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(RDTheme.border, lineWidth: 1))
-                )
-
-            // Resistance meter
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text("Resistance")
-                        .font(RDTheme.tCaption())
-                        .kerning(RDTheme.captionKerning())
-                        .textCase(.uppercase)
-                        .foregroundStyle(RDTheme.muted)
-                    Spacer()
-                }
-                RDProgressBar(
-                    fraction: resistanceFraction,
-                    color: RDTheme.red,
-                    height: 4
-                )
-            }
-        }
-    }
-
-    private var resistanceFraction: Double {
-        guard let deployed = game.deployed else { return 1.0 }
-        return max(0.0, 1.0 - min(1.0, deployed.pct * 1.3))
-    }
-}
-
-struct FragmentSlotsView: View {
-    @EnvironmentObject var game: GameState
-
-    var body: some View {
-        let s = game.currentScenario
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Construct your response")
-                .font(RDTheme.tLabel())
-                .kerning(RDTheme.labelKerning())
-                .foregroundStyle(RDTheme.muted)
-
-            FlowLayout(spacing: 8) {
-                ForEach(Array(s.fragments.enumerated()), id: \.offset) { idx, frag in
-                    SlotChip(fragmentIndex: idx, fragment: frag)
-                }
-            }
-        }
-    }
-}
-
-struct SlotChip: View {
-    @EnvironmentObject var game: GameState
-    let fragmentIndex: Int
-    let fragment: Fragment
-
-    var body: some View {
-        let sel = game.selections[fragmentIndex]
-        let opt = fragment.options[sel]
-        Button {
-            game.openEditor(fragmentIndex)
-        } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(fragment.label)
-                    .font(RDTheme.tCaption())
-                    .kerning(RDTheme.captionKerning())
-                    .foregroundStyle(RDTheme.muted)
-                Text(opt.text)
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(RDTheme.text)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-            }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(opt.tags.isEmpty ? RDTheme.bg : RDTheme.accentDim)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 6)
-                            .stroke(opt.tags.isEmpty ? RDTheme.border : RDTheme.accent.opacity(0.5), lineWidth: 1)
-                    )
-            )
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-struct PowerMeterView: View {
-    @EnvironmentObject var game: GameState
-    var body: some View {
-        let scores = game.computeScores()
-        let frac = Double(scores.total) / Double(scores.max)
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Power")
-                    .font(RDTheme.tLabel())
-                    .kerning(RDTheme.labelKerning())
-                    .foregroundStyle(RDTheme.muted)
-                Spacer()
-                HStack(spacing: 4) {
-                    Text("\(scores.total)")
-                        .font(.system(size: 18, weight: .heavy))
-                        .foregroundStyle(RDTheme.bright)
-                    Text("/ \(scores.max)")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(RDTheme.muted)
-                }
-            }
-            RDProgressBar(fraction: min(1.0, frac), color: RDTheme.accent, height: 6)
-            HStack(spacing: 12) {
-                StatTriplet(label: "CERT", value: scores.certainty, color: RDTheme.accent)
-                StatTriplet(label: "AGGR", value: scores.aggression, color: RDTheme.pink)
-                StatTriplet(label: "FRAME", value: scores.framing, color: RDTheme.amber)
-                StatTriplet(label: "BONUS", value: scores.bonus, color: RDTheme.green)
-            }
-
-            let combos = game.currentCombos()
-            if !combos.isEmpty {
-                FlowLayout(spacing: 6) {
-                    ForEach(combos, id: \.self) { c in
-                        RDChip(text: c,
-                               fillColor: RDTheme.green.opacity(0.12),
-                               textColor: RDTheme.green)
+        Card {
+            Text("Your reply. Tap a part to change it.").font(Yard.words(15, .bold))
+            FlowLayout(spacing: 7) {
+                ForEach(Array(game.currentScenario.fragments.enumerated()), id: \.offset) { i, part in
+                    let line = part.options[game.selections[i]]
+                    Button { game.openEditor(i) } label: {
+                        Text(line.text)
+                            .font(Yard.title(18))
+                            .multilineTextAlignment(.leading)
+                            .padding(.horizontal, 11)
+                            .padding(.vertical, 7)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(line.tags.isEmpty ? Yard.paper : Yard.gold))
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Changes the \(part.label.lowercased())")
                 }
             }
-        }
-    }
-}
-
-struct StatTriplet: View {
-    let label: String
-    let value: Int
-    let color: Color
-    var body: some View {
-        VStack(spacing: 2) {
-            Text(label)
-                .font(.system(size: 9, weight: .semibold))
-                .kerning(0.8)
-                .foregroundStyle(RDTheme.muted)
-            Text("\(value)")
-                .font(.system(size: 16, weight: .heavy))
-                .foregroundStyle(color)
-        }
-        .frame(maxWidth: .infinity)
-    }
-}
-
-// Simple flow layout for chips
-struct FlowLayout: Layout {
-    var spacing: CGFloat = 6
-
-    /// A piece wider than the row wraps its text. It used to push the whole screen sideways.
-    private func fitted(_ view: LayoutSubview, within width: CGFloat) -> CGSize {
-        let natural = view.sizeThatFits(.unspecified)
-        guard natural.width > width else { return natural }
-        return view.sizeThatFits(ProposedViewSize(width: width, height: nil))
-    }
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? .infinity
-        var x: CGFloat = 0, y: CGFloat = 0, maxRowHeight: CGFloat = 0, maxWidth: CGFloat = 0
-        for sv in subviews {
-            let size = fitted(sv, within: width)
-            if x + size.width > width && x > 0 {
-                y += maxRowHeight + spacing
-                x = 0
-                maxRowHeight = 0
+            ForEach(game.currentCombos(), id: \.self) { combo in
+                Text(combo).font(Yard.words(15))
             }
-            x += size.width + spacing
-            maxRowHeight = max(maxRowHeight, size.height)
-            maxWidth = max(maxWidth, x - spacing)
-        }
-        return CGSize(width: maxWidth, height: y + maxRowHeight)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let width = bounds.width
-        var x: CGFloat = bounds.minX
-        var y: CGFloat = bounds.minY
-        var maxRowHeight: CGFloat = 0
-        for sv in subviews {
-            let size = fitted(sv, within: width)
-            if x + size.width > bounds.minX + width && x > bounds.minX {
-                y += maxRowHeight + spacing
-                x = bounds.minX
-                maxRowHeight = 0
-            }
-            sv.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            maxRowHeight = max(maxRowHeight, size.height)
         }
     }
 }

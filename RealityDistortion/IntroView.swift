@@ -4,84 +4,52 @@ struct IntroView: View {
     @EnvironmentObject var game: GameState
 
     var body: some View {
-        RDCard {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("THE TECHNIQUES")
-                    .font(RDTheme.tLabel())
-                    .kerning(RDTheme.labelKerning())
-                    .foregroundStyle(RDTheme.muted)
-
-                Button {
-                    withAnimation(.easeOut(duration: 0.2)) {
-                        game.libraryExpanded.toggle()
-                    }
-                } label: {
-                    HStack {
-                        Text("Reality-Distortion Library")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(RDTheme.text)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .rotationEffect(.degrees(game.libraryExpanded ? 90 : 0))
-                            .foregroundStyle(RDTheme.muted)
-                    }
-                    .padding(.vertical, 14)
-                    .padding(.horizontal, 16)
-                    .background(
-                        RoundedRectangle(cornerRadius: 6).fill(RDTheme.bg)
-                            .overlay(RoundedRectangle(cornerRadius: 6).stroke(RDTheme.border, lineWidth: 1))
-                    )
+        ScrollView {
+            VStack(spacing: 0) {
+                VStack(spacing: 8) {
+                    Text("Reality Distortion")
+                        .font(Yard.title(42))
+                        .minimumScaleFactor(0.7)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Eight dogs disagree with you. Push until they give in.")
+                        .font(Yard.words(19))
                 }
-                .buttonStyle(.plain)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 20)
+                .padding(.top, 18)
 
-                if game.libraryExpanded {
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(TechniqueLibrary.entries, id: \.name) { entry in
-                            HStack(alignment: .top, spacing: 12) {
-                                Text(entry.name)
-                                    .font(.system(size: 14, weight: .bold))
-                                    .foregroundStyle(RDTheme.bright)
-                                    .frame(width: 100, alignment: .leading)
-                                Text(entry.principle)
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(RDTheme.text.opacity(0.85))
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            .padding(.vertical, 8)
-                            .padding(.horizontal, 12)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(
-                                RoundedRectangle(cornerRadius: 4)
-                                    .fill(RDTheme.bg.opacity(0.6))
-                                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(RDTheme.border, lineWidth: 1))
-                            )
+                Image("Doghouse")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 480)
+                    .padding(.top, -24)
+                    .zIndex(-1)
+                    .accessibilityLabel("A red doghouse. The sign says WINNER, and two feet in socks stick out of the door.")
+
+                Card {
+                    Text("How you push").font(Yard.title(24))
+                    ForEach(TechniqueLibrary.entries, id: \.name) { entry in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(entry.name).font(Yard.words(17, .bold))
+                            Text(entry.principle).font(Yard.words(15, .medium))
                         }
                     }
-                    .padding(.top, 4)
                 }
+                .padding(16)
+                .frame(maxWidth: 560)
             }
+            .frame(maxWidth: .infinity)
         }
-
-        Spacer().frame(height: 8)
-
-        RDCard {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("THE GAME")
-                    .font(RDTheme.tLabel())
-                    .kerning(RDTheme.labelKerning())
-                    .foregroundStyle(RDTheme.muted)
-                Text("You face 8 NPCs who resist your frame. Build a 6-fragment response that targets each NPC's weakness. Tag combos compound: stack the techniques the NPC can't deflect and the reality you describe becomes the one they accept.")
-                    .font(RDTheme.tBody())
-                    .foregroundStyle(RDTheme.text)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .lineSpacing(4)
-
-                Button("Begin") {
-                    game.startGame()
-                }
-                .buttonStyle(RDPrimaryButtonStyle())
-                .padding(.top, 4)
-            }
+        .background(LinearGradient(stops: [.init(color: Yard.lawn, location: 0.5), .init(color: Yard.lawnLow, location: 0.5)], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+        .safeAreaInset(edge: .bottom) {
+            Button("Meet the first one") { game.startGame() }
+                .buttonStyle(YardButtonStyle())
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+                .background(Yard.lawnLow)
         }
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct RealityDistortionApp: App {
     @StateObject private var game: GameState = {
         let g = GameState()
+        #if DEBUG
         // Launch-arg phase navigation for screenshot automation. NOT exposed
         // in production UX; controlled via xcrun simctl launch flags.
         let args = ProcessInfo.processInfo.arguments
@@ -36,11 +37,11 @@ struct RealityDistortionApp: App {
             // simulate finishing all scenarios with mixed results
             g.dominanceScore = 287
             g.victories = 5
+            g.results = [.victory, .partial, .victory, .victory, .defeat, .victory, .partial, .victory]
             g.currentScenarioIndex = g.totalScenarios  // triggers final-results
             g.phase = .finalResults
-        } else if args.contains("-libraryOpen") {
-            g.libraryExpanded = true
         }
+        #endif
         return g
     }()
 
@@ -48,7 +49,7 @@ struct RealityDistortionApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(game)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
         }
     }
 }
@@ -57,46 +58,10 @@ struct ContentView: View {
     @EnvironmentObject var game: GameState
 
     var body: some View {
-        ZStack {
-            RDTheme.bg.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    GameHeaderView()
-                    switch game.phase {
-                    case .intro:
-                        IntroView()
-                    case .game:
-                        GameView()
-                    case .finalResults:
-                        FinalResultsView()
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .padding(.bottom, 32)
-                .frame(maxWidth: 720)
-                .frame(maxWidth: .infinity)
-            }
-            // Keeps scrolled text from sliding under the clock.
-            .padding(.top, 1)
+        switch game.phase {
+        case .intro: IntroView()
+        case .game: GameView()
+        case .finalResults: FinalResultsView()
         }
-    }
-}
-
-struct GameHeaderView: View {
-    var body: some View {
-        VStack(spacing: 4) {
-            Text("DOMINANCE")
-                .font(RDTheme.tDisplay())
-                .kerning(RDTheme.displayKerning())
-                .foregroundStyle(RDTheme.bright)
-            Text("The Reality Distortion Game")
-                .font(.system(size: 11, weight: .semibold))
-                .kerning(3.0)
-                .textCase(.uppercase)
-                .foregroundStyle(RDTheme.muted)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.bottom, 8)
     }
 }

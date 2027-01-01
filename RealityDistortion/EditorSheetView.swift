@@ -6,57 +6,40 @@ struct EditorSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let fragment = game.currentScenario.fragments[fragmentIndex]
-        ZStack {
-            RDTheme.bg.ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 0) {
+        let part = game.currentScenario.fragments[fragmentIndex]
+        let field = Dog.of(game.currentScenario.npc).field
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text(fragment.label.uppercased())
-                        .font(RDTheme.tLabel())
-                        .kerning(RDTheme.labelKerning())
-                        .foregroundStyle(RDTheme.accentText)
+                    Text(part.label.capitalized).font(Yard.title(30)).accessibilityAddTraits(.isHeader)
                     Spacer()
-                    Button {
-                        dismiss()
-                    } label: {
+                    Button { dismiss() } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(RDTheme.muted)
-                            .padding(8)
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(Circle().fill(Yard.ink))
                     }
+                    .accessibilityLabel("Close")
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .padding(.bottom, 8)
-
-                ScrollView {
-                    VStack(spacing: 10) {
-                        ForEach(game.optionOrder[fragmentIndex], id: \.self) { idx in
-                            // A Button, so VoiceOver and Switch Control can choose a line.
-                            Button {
-                                game.selectOption(fragmentIndex: fragmentIndex, optionIndex: idx)
-                            } label: {
-                                OptionRow(
-                                    option: fragment.options[idx],
-                                    isSelected: game.selections[fragmentIndex] == idx
-                                )
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(fragment.options[idx].spokenLabel)
-                            .accessibilityAddTraits(game.selections[fragmentIndex] == idx ? .isSelected : [])
-                        }
+                ForEach(game.optionOrder[fragmentIndex], id: \.self) { i in
+                    let on = game.selections[fragmentIndex] == i
+                    Button { game.selectOption(fragmentIndex: fragmentIndex, optionIndex: i) } label: {
+                        OptionRow(option: part.options[i], isSelected: on)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(part.options[i].spokenLabel)
+                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
+            .foregroundStyle(Yard.ink)
+            .padding(16)
         }
-        .preferredColorScheme(.dark)
+        .background(field.ignoresSafeArea())
     }
 }
 
 private extension FragmentOption {
-    /// The badges say C, A and F; out loud they need their names.
     var spokenLabel: String {
         ([text, "certainty \(certainty)", "aggression \(aggression)", "framing \(framing)"] + tags.map(\.displayName))
             .joined(separator: ", ")
@@ -68,55 +51,26 @@ struct OptionRow: View {
     let isSelected: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 6) {
             Text(option.text)
-                .font(.system(size: 15))
-                .foregroundStyle(RDTheme.text)
+                .font(Yard.title(20))
                 .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            HStack(spacing: 6) {
-                MetricBadge(label: "C", value: option.certainty)
-                MetricBadge(label: "A", value: option.aggression)
-                MetricBadge(label: "F", value: option.framing)
-                Spacer(minLength: 8)
+            FlowLayout(spacing: 6) {
+                Text("Certainty \(option.certainty), aggression \(option.aggression), framing \(option.framing)")
+                    .font(Yard.words(15))
                 ForEach(option.tags, id: \.self) { tag in
-                    RDChip(text: tag.displayName,
-                           fillColor: RDTheme.accentDim,
-                           textColor: RDTheme.accentText)
+                    Text(tag.displayName.capitalized)
+                        .font(Yard.words(14, .bold))
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Yard.gold))
                 }
             }
         }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 14)
-        .background(
-            RoundedRectangle(cornerRadius: 6)
-                .fill(isSelected ? RDTheme.accent.opacity(0.18) : RDTheme.surface)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 6)
-                        .stroke(isSelected ? RDTheme.accent : RDTheme.border, lineWidth: 1)
-                )
-        )
-    }
-}
-
-struct MetricBadge: View {
-    let label: String
-    let value: Int
-    var body: some View {
-        HStack(spacing: 4) {
-            Text(label)
-                .font(.system(size: 9, weight: .semibold))
-                .foregroundStyle(RDTheme.muted)
-            Text("\(value)")
-                .font(.system(size: 11, weight: .heavy))
-                .foregroundStyle(RDTheme.text)
-        }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 3)
-        .background(
-            RoundedRectangle(cornerRadius: 3).fill(RDTheme.bg)
-        )
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Yard.cream))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Yard.ink, lineWidth: isSelected ? 4 : 0))
     }
 }

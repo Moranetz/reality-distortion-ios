@@ -49,12 +49,12 @@ struct TechniqueInfo {
 
 enum TechniqueLibrary {
     static let entries: [(name: String, principle: String)] = [
-        ("Reframe", "Shift the evaluative frame so the same facts lead to a different conclusion. (Kahneman)"),
+        ("Reframe", "Describe the same facts another way, so they lead somewhere else. (Kahneman)"),
         ("Scarcity", "People often react more strongly to losing something than to gaining it. How much varies by study. (Cialdini, Kahneman)"),
-        ("Binary", "Eliminate middle ground. Channels the decision toward the preferred option. (Choice architecture)"),
-        ("Inevitability", "Frame outcomes as predetermined. Makes resistance feel futile. (Bandwagon + conformity)"),
+        ("Binary", "Offer two choices and hide the rest."),
+        ("Inevitability", "Talk as if it has already been decided, so saying no feels pointless."),
         ("Logic", "Give a reason. In one study even an empty reason worked for a small favor, but not for a bigger one. (Langer 1978)"),
-        ("Synergy", "LOGIC + REFRAME in one response: reframe shifts perception, logic makes it feel inevitable."),
+        ("Synergy", "A reframe and a reason in the same reply. This game gives you extra for it."),
     ]
 
     /// Look up principle string for a tag's raw value (matches the tags emitted by ScenariosData).
@@ -108,7 +108,8 @@ final class GameState: ObservableObject {
     @Published var optionOrder: [[Int]] = []
     @Published var editorOpenFragmentIndex: Int? = nil
     @Published var deployed: DeployResult? = nil
-    @Published var libraryExpanded: Bool = false
+    /// How each conversation went, in order.
+    @Published var results: [DeployResult.Outcome] = []
 
     enum Phase { case intro, game, finalResults }
 
@@ -190,17 +191,17 @@ final class GameState: ObservableObject {
         for weakness in s.resistanceWeakness {
             let n = allTags.filter { $0 == weakness }.count
             if n >= 2 {
-                combos.append("\(n)× \(weakness.displayName) (+\(n * 3))")
+                combos.append("\(weakness.displayName.capitalized) ×\(n), a weak spot: +\(n * 3)")
             } else if n == 1 {
-                combos.append("\(weakness.displayName) targets weakness (+2)")
+                combos.append("\(weakness.displayName.capitalized), a weak spot: +2")
             }
         }
         if allTags.contains(.logic) && allTags.contains(.reframe) {
-            combos.append("LOGIC + REFRAME synergy (+4)")
+            combos.append("Logic with a reframe: +4")
         }
         let uniqueCount = Set(allTags).count
         if uniqueCount >= 3 {
-            combos.append("\(uniqueCount) unique tactics (+3)")
+            combos.append("\(uniqueCount) different techniques: +3")
         }
         return combos
     }
@@ -229,6 +230,8 @@ final class GameState: ObservableObject {
             title = "RESISTED"
             reaction = defeatReaction(for: currentScenario.npc)
         }
+
+        results.append(outcome)
 
         // Analysis rows
         let unique = Array(Set(scores.allTags))
@@ -268,7 +271,7 @@ final class GameState: ObservableObject {
         selections = []
         editorOpenFragmentIndex = nil
         deployed = nil
-        libraryExpanded = false
+        results = []
     }
 
     // MARK: - NPC reaction strings (transcribed from index.html)
